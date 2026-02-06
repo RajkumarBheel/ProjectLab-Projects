@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Counter</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        font-family: sans-serif;
+    }
+
+    .flex {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+    }
+
+
+    .container {
+        flex-direction: column;
+        border: 2px solid green;
+        border-radius: 10px;
+        height: 12rem;
+        width: 15rem;
+        margin: 10rem auto;
+        gap: 10px;
+
+    }
+
+    h3 {
+        font-size: 2rem;
+    }
+
+    .show_number {
+        font-size: 3rem;
+        font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    }
+
+    .rest {
+        width: 5rem;
+        height: 2rem;
+        color: white;
+        background-color: gray;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .decrease {
+        width: 2rem;
+        height: 2rem;
+        color: white;
+        background-color: red;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .increase {
+        width: 2rem;
+        height: 2rem;
+        color: white;
+        background-color: green;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+</style>
+
+<body>
+    <div class="container flex">
+        <h3>Counter</h3>
+        <h1 class="show_number">0</h1>
+        <div class="btn">
+            <button type="button" class="decrease">-</button>
+            <button type="button" class="rest">Rest</button>
+            <button type="button" class="increase">+</button>
+        </div>
+    </div>
+
+    <script>
+        let show_number = document.querySelector('.show_number')
+        let decrease = document.querySelector('.decrease')
+        let rest = document.querySelector('.rest')
+        let increase = document.querySelector('.increase')
+
+
+        decrease.addEventListener('click', () => {
+            if(parseInt(show_number.textContent) <= 0){
+                alert("it cant't decrease...");
+                
+            }else{
+                show_number.textContent = parseInt(show_number.textContent) - 1;
+
+            }
+        });
+
+        rest.addEventListener('click', () => {
+            show_number.textContent = 0;
+        });
+
+        increase.addEventListener('click', () => {
+            show_number.textContent = parseInt(show_number.textContent) + 1;
+        });
+
+
+    </script>
+</body>
+
+</html>

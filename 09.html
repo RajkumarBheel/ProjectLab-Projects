@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Count down</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        font-family: sans-serif;
+        color: white;
+
+    }
+
+    body {
+        background-color: darkslategrey;
+    }
+
+    .flex {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        /* border: 2px solid red; */
+        margin: 0 auto;
+        border-radius: 10px;
+        /* height: 20rem; */
+        width: 40rem;
+
+        margin: 2rem auto;
+    }
+
+    .count_down {
+        height: 15rem;
+        width: 15rem;
+        margin: 0 auto;
+        border: 5px solid white;
+        border-radius: 50%;
+    }
+
+    .count {
+        /* font-size: 2rem; */
+        text-align: center;
+
+    }
+
+    .span {
+        border: 2px solid white;
+        border-radius: 5px;
+        height: 2rem;
+        width: 5rem;
+        cursor: pointer;
+    }
+
+    .popup {
+        /* flex-direction: row; */
+        flex-wrap: wrap;
+        gap: 5px;
+        border: 2px solid white;
+        margin: 0 auto;
+        border-radius: 3px;
+        height: auto;
+        width: 40rem;
+        padding: 1.5rem 0;
+        box-sizing: border-box;
+    }
+
+    .recomended {
+        width: 20rem;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .custom {
+        flex-direction: column;
+        flex-wrap: wrap;
+        width: 18rem;
+        gap: 10px;
+    }
+
+    .input {
+        height: 2rem;
+        width: 3rem;
+        border: none;
+        outline: none;
+        border-radius: 10px;
+        color: black;
+        box-sizing: border-box;
+        padding-left: 10px;
+    }
+
+    .box {
+        width: 18rem;
+        gap: 1.5rem;
+    }
+
+    .size{
+        font-size: 1rem;
+        margin-top: 5px;
+    }
+
+</style>
+
+<body>
+    <div class="container flex">
+        <div class="count_down flex">
+            <h2 class="count flex">Select or Enter Custom</h2>
+        </div>
+
+    </div>
+
+    <div class="popup flex">
+        <div class="recomended flex">
+            <h3>Recomended count down</h3>
+            <div class="span flex one">30 sec</div>
+            <div class="span flex two">1 mint</div>
+            <div class="span flex three">5 mint</div>
+            <div class="span flex four">15 mint</div>
+            <div class="span flex five">30 mint</div>
+        </div>
+        <div class="custom flex">
+            <h3>Set custom countdown</h3>
+            <div class="box flex">
+                <label>S: <input type="number" class="seconds input"></label>
+                <label>M: <input type="number" class="mintues input"></label>
+                <label>H: <input type="number" class="hours input"></label>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // target countdown
+        let count_down = document.querySelector('.count');
+        let start = document.querySelector('.start');
+        let stop = document.querySelector('.stop');
+
+        // time selections...
+        let one = document.querySelector('.one');
+        let two = document.querySelector('.two');
+        let three = document.querySelector('.three');
+        let four = document.querySelector('.four');
+        let five = document.querySelector('.five');
+
+        // reconded time
+        let recomended = document.querySelector('.recomended');
+
+        // times hands...
+        let seconds = document.querySelector('.seconds');
+        let mintues = document.querySelector('.mintues');
+        let hours = document.querySelector('.hours');
+
+        // taking vaiables in for intial countdown
+
+        let milliseconds = 10;
+        let secondTime = null;
+        let mintueTime = null;
+        let hourTime = null;
+
+        // intervalId = null;
+
+        //  function area
+
+        function timeVari() {
+
+            if (milliseconds < 0) {
+                milliseconds = 10;
+                secondTime--;
+
+            };
+
+            if (secondTime < 0) {
+                secondTime = 59;
+                    mintueTime--;
+            }
+
+            if (mintueTime < 0) {
+                mintueTime = 59;
+                hourTime--;
+                
+            }
+            if (hourTime < 0) {
+                clearInterval(intervalId);
+            }
+
+
+            // if(milliseconds = 0 & secondTime == 0 & mintueTime == 0 & hourTime ==0){
+            //     clearInterval(intervalId);
+            // }
+        }
+
+        function displaySeconds() {
+            if (secondTime > 0) {
+                // count_down.textContent = `${milliseconds--}`;
+                count_down.innerHTML = `${secondTime}<sub class = "size">sec</sub>.${milliseconds--}<sub class = "size">mil</sub>`;
+
+            }
+        }
+        function displayMintues() {
+            if (mintueTime > 0) {
+                count_down.textContent = `${mintueTime}min:${secondTime}sec.${milliseconds--}mil`;
+
+            }
+        }
+        function displayHours() {
+            if (hourTime > 0) {
+                count_down.textContent = `${hourTime}hr:${mintueTime}min:${secondTime}sec.${milliseconds--}mil`;
+
+            }
+        }
+
+        function funcOne() {
+            intervalId = setInterval(() => {
+                displaySeconds();
+                timeVari();
+
+            }, 100);
+
+        }
+        function funcTwo() {
+            intervalId = setInterval(() => {
+                displaySeconds();
+                timeVari();
+
+            }, 100);
+        }
+        function funcThree() {
+            intervalId = setInterval(() => {
+                displayMintues();
+                timeVari();
+
+            }, 100);
+        }
+        function funcFour() {
+            intervalId = setInterval(() => {
+                displayMintues();
+                timeVari();
+
+            }, 100);
+        }
+        function funcFive() {
+            intervalId = setInterval(() => {
+                displayMintues();
+                timeVari();
+
+            }, 100);
+        }
+
+        // selection from recomended time
+        recomended.addEventListener('click', (e) => {
+            let currElement = e.target;
+
+            if (currElement.classList.contains("span")) {
+
+                if (currElement.classList.contains("one")) {
+                    secondTime = 29;
+                    funcOne();
+
+                } else if (currElement.classList.contains("two")) {
+                    secondTime = 59;
+                    funcTwo();
+
+                } else if (currElement.classList.contains("three")) {
+                    mintueTime = 4;
+                    secondTime = 59;
+                    funcThree();
+
+                } else if (currElement.classList.contains("four")) {
+                    mintueTime = 14;
+                    secondTime = 59;
+                    funcFour();
+
+                } else if (currElement.classList.contains("five")) {
+                    mintueTime = 29;
+                    secondTime = 59;
+                    funcFive();
+
+                }
+
+            }
+        });
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>

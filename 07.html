@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date calander</title>
+</head>
+<style>
+    * {
+        margin:0;
+        padding:0;
+        font-family:sans-serif;
+    }
+    
+    body{
+        background-color: darkslategrey;
+    }
+    .flex{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .date_card{
+        height: 25rem;
+        width: 20rem;
+        flex-direction: column;
+        margin: 3rem auto;
+        margin-left: 35rem;
+        justify-content: flex-start;
+        background-color: whitesmoke;
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+    }
+    .month{
+        width: 20rem;
+        height: 5rem;
+        background-color: tomato;
+        font-size: 2rem;
+        color: whitesmoke;
+    }
+
+    .other{
+        flex-direction: column;
+        height: 20rem;
+        justify-content: space-evenly;
+    }
+    .day{
+        font-size: 2rem;
+    }
+
+    .date{
+        font-size: 6rem;
+        font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    }
+
+    .year{
+        font-size: 2rem;
+    }
+
+    .time{
+        position: absolute;
+        left: 10rem;
+        top: 13rem;
+        height: 6rem;
+        width: 20rem;
+        border-left: 10px solid ghostwhite;
+        border-top-left-radius: 10px;
+        border-bottom-left-radius: 10px;
+        color: white;
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 2rem;
+    }
+
+</style>
+<body>
+    <div class="date_card flex">
+        <div class="month flex">Month</div>
+        <div class="other flex">
+            <h2 class="day">Day</h2>
+            <h2 class="date">Date</h2>
+            <h2 class="year">year</h2>
+
+        </div>
+
+    </div>
+
+    <div class="time flex">
+        <h2 class="realTime">Time</h2>
+    </div>
+
+    <script>
+
+        let currDay = document.querySelector('.day');
+        let currMonth = document.querySelector('.month');
+        let currDate = document.querySelector('.date');
+        let currYear = document.querySelector('.year');
+        let currTime = document.querySelector('.realTime');
+        
+        
+        const days = ["Monday", "Tuesday", "Wednesday", "Thusday", "Friday", "Saterday", "Sunday"];
+        
+        const months = ['January', 'Feburary', 'March', 'Aprill', 'May', 'Jun', 'July', 'August', 'Saptamber', 'Octuber', 'Novmber', 'December'];
+      setInterval(() => {
+          let date = new Date();
+          currDay.textContent = days[date.getDay() - 1];
+          currMonth.textContent = months[date.getMonth()];
+          currDate.textContent = date.getDate();
+          currYear.textContent = date.getFullYear();
+          currTime.textContent = date.toLocaleTimeString();
+
+      }, 1000);
+
+    </script>
+</body>
+</html>

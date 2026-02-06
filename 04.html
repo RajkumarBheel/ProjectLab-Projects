@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Increasing Counter</title>
+</head>
+<style>
+    * {
+        margin:0;
+        padding:0;
+        font-family:sans-serif;
+    }
+    
+    .flex{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .counter{
+        height: 10rem;
+        width: 12rem;
+        border: 2px solid gray;
+        border-radius: 14px;
+        margin: 12rem auto;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+</style>
+<body>
+    <div class="counter flex">
+        <h1 class="count" data-target="1000">0</h1>
+        <h1 class="count" data-target="10000">0</h1>
+        <h1 class="count" data-target="200000">0</h1>
+    </div>
+
+    <script>
+        const counters = document.querySelectorAll('.count');
+        counters.forEach(counter => {
+            counter.innerHTML = '0';
+
+            const updateCounter = ()=>{
+                const target =+ counter.getAttribute('data-target');
+                const current = +counter.innerHTML;
+
+                const increment = target / 80;
+
+                if(current < target){
+                    counter.innerHTML = Math.ceil(current + increment);
+                    setTimeout(updateCounter,20);
+                }else{
+                    counter.innerHTML = target.toLocaleString(); 
+                }
+            };
+
+            updateCounter();
+
+        })
+    </script>
+</body>
+</html>

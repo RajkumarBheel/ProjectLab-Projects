@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ratings</title>
+</head>
+<style>
+    * {
+        margin:0;
+        padding:0;
+        font-family:sans-serif;
+    }
+
+    body{
+        background-color: violet;
+    }
+    
+    .flex{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .container{
+        border-radius: 10px;
+        width: 20rem;
+        height: 10rem;
+        flex-direction: column;
+        gap: 15px;
+        margin: 10rem auto;
+        background-color: whitesmoke;
+    }
+
+    .expression{
+        font-size: 50px;
+    }
+
+    span{
+        font-size: 30px;
+        cursor: pointer;
+    }
+</style>
+<body>
+    <div class="container flex">
+        <h2 class="expression">😊</h2>
+        <div class="stars">
+        <span data-set="1">⭐</span>
+        <span data-set="2">⭐</span>
+        <span data-set="3">⭐</span>
+        <span data-set="4">⭐</span>
+        <span data-set="5">⭐</span>
+        </div>  
+    </div>
+</body>
+</html>

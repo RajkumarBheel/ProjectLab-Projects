@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Emoji</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        gap: 10px;
+    }
+
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        margin-bottom: 30px;
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .container label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .container input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 2px solid #667eea;
+        border-radius: 5px;
+        font-size: 16px;
+        transition: border-color 0.3s;
+    }
+
+    .container input:focus {
+        outline: none;
+        border-color: #764ba2;
+    }
+
+    .input_place::placeholder {
+        color: red;
+    }
+
+    .container button {
+        width: 100%;
+        padding: 12px;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    .container button:hover {
+        background: #764ba2;
+    }
+
+    .show_box {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        width: 100%;
+        max-width: 400px;
+        position: relative;
+    }
+
+    .show_box h3 {
+        color: #667eea;
+        margin-bottom: 15px;
+        font-size: 28px;
+    }
+
+    .show_box p {
+        color: #555;
+        font-size: 18px;
+    }
+</style>
+
+<body>
+    <div class="container">
+        <label>Enter Name</label>
+        <input type="text" class="names" placeholder="Names">
+        <button type="button">Get Emoji</button>
+    </div>
+
+    <div class="show_box">
+        <h3 class="show_name">KING</h3>
+        <p>This is for </p>
+    </div>
+
+    <script>
+        const emojis = ['😄', '😆', '😊', '😃', '☺️', '😏', '😍', '😘', '😚', '😳', '😌', '😆', '😁', '😉', '😜', '😝', '😀', '😗', '😙', '😛', '😴', '😟', '😦', '😧', '😮', '😬', '😕', '😯', '😑', '😒', '😅', '😓', '😥', '😩', '😔', '😞', '😖', '😨', '😰', '😣', '😢', '😭', '😂', '😲', '😱', '😫', '😠', '😡', '😤', '😪', '😋', '😷', '😎', '😵', '👿', '😈', '😐', '😶', '😇', '👽', '💛', '💙', '💜', '❤️', '💚', '💔', '💓', '💗', '💕', '💞', '💘', '💖', '✨', '⭐', '🌟', '💫', '💥', '💦', '🎶', '🎵', '🔥', '💩', '👍', '👎', '👌', '👊', '✊', '✌️', '👋', '✋', '👐', '☝️', '👇', '👈', '👉', '🙌', '🙏', '👆', '👏', '💪', '🤘', '🖕', '🏃', '👫', '👪', '👬', '👭', '💃', '👯', '🙆‍♀️', '🙅', '💁', '🙋', '👰', '🙇', '💑', '💆', '💇', '💅', '👦', '👧', '👩', '👨', '👶', '👵', '👴', '👲', '👳‍♂️', '👷', '👮', '👼', '👸', '😺', '😸', '😻', '😽', '😼', '🙀', '😿', '😹', '😾', '👹', '👺', '🙈', '🙉', '🙊', '💂‍♂️', '💀', '👄', '💋', '💧', '👂', '👀', '👃', '👅', '💌', '👤', '👥'];
+
+        const button = document.querySelector('button');
+        const input = document.querySelector('.names');
+        const showName = document.querySelector('.show_name');
+        const showBox = document.querySelector('.show_box');
+        const container = document.querySelector('.container');
+
+        showBox.style.display = 'none';
+        showBox.style.position = 'fixed';
+        showBox.style.top = '50%';
+        showBox.style.left = '50%';
+        showBox.style.transform = 'translate(-50%, -50%)';
+
+        const closeBtn = document.createElement('button');
+        closeBtn.textContent = '✕';
+        closeBtn.style.cssText = 'position: absolute; top: 10px; right: 10px; background: #764ba2; color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 18px; padding-top: 1px;';
+        showBox.appendChild(closeBtn);
+
+        button.addEventListener('click', () => {
+            if (input.value.trim() === '') {
+                input.classList.add('input_place');
+                input.placeholder = 'Please enter name';
+                return;
+            } else {
+                const name = input.value || 'Guest';
+                const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+                showName.textContent = name.toUpperCase();
+                showBox.innerHTML = `<h3 class="show_name">${name.toUpperCase()}</h3><p>${randomEmoji}</p>`;
+                document.querySelector('p').style.fontSize = '50px';
+                showBox.appendChild(closeBtn);
+                showBox.style.display = 'block';
+                container.style.display = 'none';
+                input.textContent = '';
+            }
+        });
+
+        closeBtn.addEventListener('click', () => {
+            showBox.style.display = 'none';
+            container.style.display = 'block';
+        });
+
+    </script>
+</body>
+
+</html>

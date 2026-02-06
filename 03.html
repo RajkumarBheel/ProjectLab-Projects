@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress bar</title>
+</head>
+<style>
+    .progress-container{
+        width: 100%;
+        max-width: 400px;
+        height: 20px;
+        background: #dddd;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 15px;
+    }
+
+.progress-bar{
+    height: 100%;
+    width: 0%;
+    background: green;
+    transition: width 0.4s ease;
+}
+
+
+</style>
+<body>
+    <h3>Task Progress</h3>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progress">
+
+        </div>
+    </div>
+
+    <label><input type="checkbox" class="task">Task 1</label><br>
+    <label><input type="checkbox" class="task">Task 2</label><br>
+    <label><input type="checkbox" class="task">Task 3</label><br>
+    <label><input type="checkbox" class="task">Task 4</label><br>
+    <label><input type="checkbox" class="task">Task 5</label><br>
+    <label><input type="checkbox" class="task">Task 5</label><br>
+    <label><input type="checkbox" class="task">Task 5</label><br>
+
+
+    <script>
+        let checkboxes = document.querySelectorAll('.task');
+        let progress = document.getElementById('progress');
+        checkboxes.forEach(cb => {
+            cb.addEventListener("change", updateProgress);
+        });
+
+        function updateProgress(){
+            let total = checkboxes.length;
+            let checked = document.querySelectorAll(".task:checked").length;
+            let percent = (checked / total) * 100;
+
+            progress.style.width = percent + "%";
+        }
+
+        
+    </script>
+</body>
+</html>
